@@ -39,15 +39,18 @@
       play.textContent = "Pause film";
       play.setAttribute("aria-pressed", "true");
     }
-    if (!reduce) {
+    video.addEventListener("playing", showPlaying);
+    video.addEventListener("pause", showPaused);
+    if (reduce) {
+      video.pause();
+      showPaused();
+    } else if (!video.paused) {
+      showPlaying();
+    } else {
       var started = video.play();
       if (started && started.then) {
         started.then(showPlaying).catch(showPaused);
-      } else {
-        showPlaying();
       }
-    } else {
-      showPaused();
     }
     if (play) {
       play.addEventListener("click", function () {
