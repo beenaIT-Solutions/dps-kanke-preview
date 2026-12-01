@@ -26,8 +26,9 @@
   var play = document.querySelector(".hero__play");
   if (video && video.tagName === "VIDEO") {
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var wide = window.matchMedia("(min-width: 1200px)").matches;
-    var saveData = navigator.connection && navigator.connection.saveData;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
     function showPaused() {
       if (!play) return;
       play.textContent = "Play film";
@@ -38,22 +39,7 @@
       play.textContent = "Pause film";
       play.setAttribute("aria-pressed", "true");
     }
-    var source = video.querySelector("source");
-    function keepFilmOff() {
-      if (source && source.getAttribute("src")) {
-        video.dataset.src = source.getAttribute("src");
-        source.removeAttribute("src");
-        video.removeAttribute("src");
-        video.load();
-      }
-    }
-    function keepFilmOn() {
-      if (source && video.dataset.src && !source.getAttribute("src")) {
-        source.src = video.dataset.src;
-        video.load();
-      }
-    }
-    if (!reduce && wide && !saveData) {
+    if (!reduce) {
       var started = video.play();
       if (started && started.then) {
         started.then(showPlaying).catch(showPaused);
@@ -61,13 +47,11 @@
         showPlaying();
       }
     } else {
-      keepFilmOff();
       showPaused();
     }
     if (play) {
       play.addEventListener("click", function () {
         if (video.paused) {
-          keepFilmOn();
           var playing = video.play();
           if (playing && playing.catch) {
             playing.catch(showPaused);
