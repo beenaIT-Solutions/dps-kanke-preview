@@ -372,7 +372,7 @@ figure.proposed.proposed--page { margin: 0 auto 1.4rem; }
 }
 .enquiry h2 { margin: 0 0 0.8rem; font-size: 2.2rem; }
 .enquiry label { display: block; margin-bottom: 0.7rem; font-size: 0.86rem; font-weight: 600; }
-.enquiry input, .enquiry textarea, .search-form input {
+.enquiry input, .enquiry textarea, .enquiry select, .search-form input {
   width: 100%;
   max-width: 100%;
   font-size: 16px;
